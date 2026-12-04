@@ -1,6 +1,6 @@
 import 'dotenv/config'
 import pino, { type Logger as PinoLogger } from 'pino'
-import { pinoCaller } from 'pino-caller'
+import pinoCallerModule from 'pino-caller'
 
 export const rootLogger = pino({
     level: process.env.LOG_LEVEL ?? 'info'
@@ -11,5 +11,5 @@ export function createLogger(bindings: pino.Bindings, parent: PinoLogger = rootL
 
     return process.env.NODE_ENV === 'production'
         ? childLogger
-        : pinoCaller(childLogger, { relativeTo: process.cwd() })
+        : pinoCallerModule.pinoCaller(childLogger, { relativeTo: process.cwd() })
 }

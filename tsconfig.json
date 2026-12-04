@@ -19,10 +19,16 @@
     "outDir": "build",
     "rootDir": "src",
     "paths": {
-      "*": ["./node_modules/"]
+      "*": [
+        "./node_modules/"
+      ]
     }
   },
   // environment for env vars
-  "include": ["src/**/*.ts"],
-  "exclude": ["node_modules"]
+  "include": [
+    "src/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
 }
