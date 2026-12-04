@@ -10,7 +10,7 @@ jobs:
   Discord-Node-Build: # test if the node install and run
     runs-on: ubuntu-latest
     timeout-minutes: 2
-    
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -29,12 +29,13 @@ jobs:
         run: |
           npm run build
 
-      - name: Create Dummy Env
+      - name: Create Environment Variables
         run: |
-          echo CLIENT_TOKEN=test-token >> .env
-          echo LLM_ENDPOINT=127.0.0.1 >> .env
-          echo LLM_PORT=11434 >> .env
-          echo MODEL=dummy-model >> .env
+          touch .env
+          echo CLIENT_TOKEN = ${{ secrets.BOT_TOKEN }} >> .env
+          echo LLM_ENDPOINT = ${{ secrets.OLLAMA_IP }} >> .env
+          echo LLM_PORT = ${{ secrets.OLLAMA_PORT }} >> .env
+          echo MODEL = ${{ secrets.MODEL }} >> .env
 
         # set -e ensures if nohup fails, this section fails
       - name: Startup Discord Bot Client
@@ -55,12 +56,13 @@ jobs:
           node-version: lts/krypton
           cache: npm
 
-      - name: Create Dummy Env
+      - name: Create Environment Variables
         run: |
-          echo CLIENT_TOKEN=test-token >> .env
-          echo LLM_ENDPOINT=127.0.0.1 >> .env
-          echo LLM_PORT=11434 >> .env
-          echo MODEL=dummy-model >> .env
+          touch .env
+          echo CLIENT_TOKEN = ${{ secrets.BOT_TOKEN }} >> .env
+          echo LLM_ENDPOINT = ${{ secrets.OLLAMA_IP }} >> .env
+          echo LLM_PORT = ${{ secrets.OLLAMA_PORT }} >> .env
+          echo MODEL = ${{ secrets.MODEL }} >> .env
 
       - name: Setup Docker Network and Images
         run: |
