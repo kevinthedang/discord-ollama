@@ -2,9 +2,9 @@ name: Builds
 run-name: Validate Node and Docker Builds
 
 on:
-  push:
+  pull_request:
     branches:
-      - master # runs after Pull Request is merged
+      - master
 
 jobs:
   Discord-Node-Build: # test if the node install and run
@@ -29,13 +29,12 @@ jobs:
         run: |
           npm run build
 
-      - name: Create Environment Variables
+      - name: Create Dummy Env
         run: |
-          touch .env
-          echo CLIENT_TOKEN = ${{ secrets.BOT_TOKEN }} >> .env
-          echo LLM_ENDPOINT = ${{ secrets.OLLAMA_IP }} >> .env
-          echo LLM_PORT = ${{ secrets.OLLAMA_PORT }} >> .env
-          echo MODEL = ${{ secrets.MODEL }} >> .env
+          echo CLIENT_TOKEN=test-token >> .env
+          echo LLM_ENDPOINT=127.0.0.1 >> .env
+          echo LLM_PORT=11434 >> .env
+          echo MODEL=dummy-model >> .env
 
         # set -e ensures if nohup fails, this section fails
       - name: Startup Discord Bot Client
@@ -56,13 +55,12 @@ jobs:
           node-version: lts/krypton
           cache: npm
 
-      - name: Create Environment Variables
+      - name: Create Dummy Env
         run: |
-          touch .env
-          echo CLIENT_TOKEN = ${{ secrets.BOT_TOKEN }} >> .env
-          echo LLM_ENDPOINT = ${{ secrets.OLLAMA_IP }} >> .env
-          echo LLM_PORT = ${{ secrets.OLLAMA_PORT }} >> .env
-          echo MODEL = ${{ secrets.MODEL }} >> .env
+          echo CLIENT_TOKEN=test-token >> .env
+          echo LLM_ENDPOINT=127.0.0.1 >> .env
+          echo LLM_PORT=11434 >> .env
+          echo MODEL=dummy-model >> .env
 
       - name: Setup Docker Network and Images
         run: |
